@@ -1,19 +1,30 @@
+# Hvordan prosjektet pakkes og installeres
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
+# Om prosjektet, og hva det trenger for å kjøre
 [project]
 name = "bus-trip-checker"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["tzdata"]
+dependencies = [
+    "psycopg[binary]",  # kobler Python til PostgreSQL
+    "tzdata",           # tidssonedata, trengs på Windows
+]
 
+# Bare for utvikling: installeres med ".[dev]"
 [project.optional-dependencies]
 dev = ["pytest"]
 
+# Ta med schema.sql når prosjektet installeres
 [tool.setuptools.package-data]
 turbuss = ["*.sql"]
 
+# Hvor pytest finner testene
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+
+
+#sier hvilke Python-pakker prosjektet trenger.

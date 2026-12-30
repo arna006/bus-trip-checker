@@ -62,4 +62,4 @@ CREATE TABLE trips (
     pax         INTEGER NOT NULL CHECK (pax > 0),
     price       NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
     CHECK (end_at > start_at)
-);
+); 
