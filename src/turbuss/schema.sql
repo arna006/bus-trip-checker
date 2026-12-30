@@ -1,3 +1,5 @@
+-- Lager tabellene og reglene.
+
 CREATE TABLE garages (
     id      INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     domain  TEXT NOT NULL,
@@ -62,4 +64,4 @@ CREATE TABLE trips (
     pax         INTEGER NOT NULL CHECK (pax > 0),
     price       NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
     CHECK (end_at > start_at)
-); 
+);
