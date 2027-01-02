@@ -55,4 +55,21 @@ def seed(conn):
         ),
     )
 
+    second_driver_id = conn.execute(
+        "INSERT INTO employees (domain, first_name, last_name, email, active) "
+        "VALUES (%s, %s, %s, %s, %s) RETURNING id",
+        (DOMAIN, "Jonas", "Berg", "jonas.berg@fjordbuss.example", True),
+    ).fetchone()[0]
 
+        # Feil 1: bussen er allerede på tur kl. 08-12.
+
+    conn.execute(
+
+        "INSERT INTO trips (domain, order_id, garage_id, vehicle_id, driver_id, "
+        "start_at, end_at, pax, price) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
+        (
+            DOMAIN, order_id, garage_id, vehicle_id, second_driver_id,
+            "2027-03-15 10:00+01:00", "2027-03-15 14:00+01:00", 45, 8500,
+        ),
+    )
