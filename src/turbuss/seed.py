@@ -5,6 +5,11 @@ DOMAIN = "fjordbuss"
 
 def seed(conn):
     """Legger inn et lite busselskap med én vanlig tur."""
+    conn.execute(
+        "TRUNCATE garages, customers, vehicles, employees, requests, orders, trips "
+        "RESTART IDENTITY"
+    )
+
     garage_id = conn.execute(
         "INSERT INTO garages (domain, name) VALUES (%s, %s) RETURNING id",
         (DOMAIN, "Alnabru"),
@@ -49,3 +54,5 @@ def seed(conn):
             "2027-03-15 08:00+01:00", "2027-03-15 12:00+01:00", 45, 8500,
         ),
     )
+
+
