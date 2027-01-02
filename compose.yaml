@@ -3,6 +3,7 @@
 services:
   db:
     image: postgres:17
+    command: postgres -c timezone=Europe/Oslo
     environment:
       POSTGRES_USER: turbuss
       POSTGRES_PASSWORD: turbuss
